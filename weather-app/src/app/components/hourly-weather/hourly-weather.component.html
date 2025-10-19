@@ -1,0 +1,30 @@
+<div class="hourly-weather-section">
+  <div class="section-header">
+    <h2>Prévisions horaires</h2>
+    <div class="scroll-controls">
+      <button (click)="scrollToStart()" class="scroll-btn">←</button>
+      <button (click)="scrollToEnd()" class="scroll-btn">→</button>
+    </div>
+  </div>
+  
+  <div class="hourly-container">
+    @for (hour of hourlyData; track hour.time) {
+      <div class="hourly-card">
+        <div class="hour-time">{{ hour.time }}</div>
+        <div class="hour-icon">{{ hour.icon }}</div>
+        <div class="hour-temp">{{ hour.temperature }}°</div>
+        <div class="hour-description">{{ hour.description }}</div>
+        <div class="hour-details">
+          <div class="detail-item">
+            <span class="detail-label">💧</span>
+            <span>{{ hour.humidity }}%</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">💨</span>
+            <span>{{ hour.windSpeed }} km/h</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

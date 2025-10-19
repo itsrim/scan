@@ -1,0 +1,41 @@
+<div class="weather-app">
+  <header class="app-header">
+    <h1>{{ title }}</h1>
+    <div class="location">
+      <span class="location-icon">📍</span>
+      <span>Paris, France</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Chargement des données météo...</p>
+      </div>
+    } @else if (error) {
+      <div class="error">
+        <p>{{ error }}</p>
+        <button (click)="loadWeatherData()" class="retry-btn">Réessayer</button>
+      </div>
+    } @else if (weatherData) {
+      <div class="weather-content">
+        <!-- Météo actuelle -->
+        <div class="current-weather">
+          <div class="current-temp">{{ weatherData.current.temperature }}°C</div>
+          <div class="current-description">{{ weatherData.current.description }}</div>
+          <div class="current-details">
+            <span>Humidité: {{ weatherData.current.humidity }}%</span>
+            <span>Vent: {{ weatherData.current.windSpeed }} km/h</span>
+          </div>
+        </div>
+
+        <!-- Scroll horizontal pour les heures -->
+        <app-hourly-weather [hourlyData]="weatherData.hourly"></app-hourly-weather>
+
+        <!-- Scroll vertical pour les jours -->
+        <app-daily-weather [dailyData]="weatherData.daily"></app-daily-weather>
+      </div>
+    }
+  </main>
+</div>

@@ -1,0 +1,61 @@
+<div class="daily-weather-section">
+  <div class="section-header">
+    <h2>Prévisions sur 5 jours</h2>
+    <div class="scroll-controls">
+      <button (click)="scrollToTop()" class="scroll-btn">↑</button>
+      <button (click)="scrollToBottom()" class="scroll-btn">↓</button>
+    </div>
+  </div>
+  
+  <div class="daily-container">
+    @for (day of dailyData; track day.date) {
+      <div class="daily-card" [class.expanded]="expandedDay === day.date">
+        <div class="daily-header" (click)="toggleDayExpansion(day.date)">
+          <div class="day-info">
+            <div class="day-name">{{ day.day }}</div>
+            <div class="day-date">{{ day.date | date:'dd/MM' }}</div>
+          </div>
+          <div class="day-weather">
+            <div class="day-icon">{{ day.icon }}</div>
+            <div class="day-temps">
+              <span class="max-temp">{{ day.maxTemp }}°</span>
+              <span class="min-temp">{{ day.minTemp }}°</span>
+            </div>
+          </div>
+          <div class="expand-icon">
+            {{ expandedDay === day.date ? '▼' : '▶' }}
+          </div>
+        </div>
+        
+        @if (expandedDay === day.date) {
+          <div class="daily-details">
+            <div class="weather-description">{{ day.description }}</div>
+            <div class="weather-stats">
+              <div class="stat-item">
+                <span class="stat-label">💧 Humidité</span>
+                <span class="stat-value">{{ day.humidity }}%</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">💨 Vent</span>
+                <span class="stat-value">{{ day.windSpeed }} km/h</span>
+              </div>
+            </div>
+            
+            <div class="hourly-preview">
+              <h4>Détail horaire</h4>
+              <div class="hourly-grid">
+                @for (hour of day.hourly; track hour.time) {
+                  <div class="hour-item">
+                    <div class="hour-time">{{ hour.time }}</div>
+                    <div class="hour-icon">{{ hour.icon }}</div>
+                    <div class="hour-temp">{{ hour.temperature }}°</div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
